@@ -1,7 +1,42 @@
 [
     {
         "type": "conference",
+        "selected": true,
+        "headline": "Transcribing the ==nonverbal==.",
+        "title": "Reading Between the Lines: Enriching Transcripts with Audiovisual Cues for Think-Aloud Analysis",
+        "description": "Qayak is a usability analysis tool that visually encodes audiovisual cues like vocal delivery and on-screen interactions within transcripts.",
+        "authors": [
+            {
+                "name": "R. Huang",
+                "self": true
+            },
+            {
+                "name": "A. K. Zhao"
+            },
+            {
+                "name": "S. Maladi"
+            },
+            {
+                "name": "A. H.-C. Hwang"
+            },
+            {
+                "name": "S. Chattopadhyay"
+            }
+        ],
+        "venue": {
+            "abbr": "Preprint",
+            "full": "Under Review at CHI '27"
+        },
+        "id": "qayak",
+        "cover": "/pics/qayak_cover.png",
+        "paper": "https://arxiv.org/pdf/2612.10431"
+    },
+    {
+        "type": "conference",
+        "selected": true,
+        "headline": "We put ==twitter== into ==research papers==.",
         "title": "Beyond the Page: Enriching Academic Paper Reading with Social Media Discussions",
+        "description": "SURF enriches research papers with social media discussions, connecting readers with peer perspectives and community insights.",
         "authors": [
             {
                 "name": "R. Huang",
@@ -24,7 +59,7 @@
             "abbr": "UIST '25",
             "full": "ACM Symposium on User Interface Software and Technology"
         },
-        "paper": "/papers/surf.pdf",
+        "paper": "https://dl.acm.org/doi/full/10.1145/3746059.3747647",
         "id": "surf",
         "video": "kMw4qqfSzWU",
         "cover": "/pics/surf-cover.png",
@@ -32,7 +67,10 @@
     },
     {
         "type": "journal",
+        "selected": false,
+        "headline": "Is AI coding away our creativity?",
         "title": "\"Like Taking the Path of Least Resistance\": Exploring the Impact of LLM Interaction on the Creative Process of Programming",
+        "description": "AI-assisted programming improves code correctness but comes at the cost of creative exploration.",
         "authors": [
             {
                 "name": "Z. Saghi"
@@ -50,10 +88,14 @@
             "full": "ACM Transactions on Software Engineering and Methodology"
         },
         "paper": "https://arxiv.org/abs/2605.13776",
-        "id": "creativity"
+        "id": "creativity",
+        "cover": "/pics/tosem26_cover.png"
     },
     {
         "type": "journal",
+        "selected": false,
+        "headline": "Can medical chatbots be too empathetic?",
+        "description": "Caregivers value concise, actionable advice in medical chatbots, but excessive empathy can undermine trust.",
         "title": "Factors Shaping Trust and Satisfaction with AI Medical Chatbots: A Mixed-Methods Vignette Survey of Caregivers Seeking Guidance on Pediatric Infectious Diseases",
         "authors": [
             {
@@ -72,14 +114,53 @@
         ],
         "venue": {
             "abbr": "JMIR '26",
-            "full": "Journal of Medical Internet Research, Vol. 28"
+            "full": "Journal of Medical Internet Research"
         },
         "id": "alice",
         "paper": "https://www.jmir.org/2026/1/e88126",
         "note": "Q1, IF: 8.2, Acceptance Rate: 25%"
     },
     {
+        "type": "conference",
+        "headline": "Version control for agentic workflows.",
+        "description": "Pista is a spreadsheet AI agent that lets users inspect and steer its actions at every step.",
+        "title": "Pista: Path-Preserving Steering of Spreadsheet Agents",
+        "authors": [
+            {
+                "name": "S. Sabouri"
+            },
+            {
+                "name": "Z. Saghi"
+            },
+            {
+                "name": "R. Huang",
+                "self": true
+            },
+            {
+                "name": "S. Maladi"
+            },
+            {
+                "name": "E. Eufracio"
+            },
+            {
+                "name": "S. Gulwani"
+            },
+            {
+                "name": "S. Chattopadhyay"
+            }
+        ],
+        "venue": {
+            "abbr": "IUI '27",
+            "full": "ACM Conference on Intelligent User Interfaces"
+        },
+        "paper": "https://arxiv.org/abs/2604.20070",
+        "cover": "/pics/pista_cover.png"
+    },
+    {
         "type": "ea",
+        "selected": false,
+        "headline": "What research papers are cited by developers on stack overflow?",
+        "description": "",
         "title": "A Tale of Two Communities: Exploring Academic References on Stack Overflow",
         "authors": [
             {
@@ -92,19 +173,23 @@
         ],
         "venue": {
             "abbr": "WWW '24",
-            "full": "The ACM Web Conference, Short Paper"
+            "full": "ACM The Web Conference, Short Paper"
         },
         "paper": "https://dl.acm.org/doi/10.1145/3589335.3651464",
         "id": "sciso",
+        "archiveOnly": true,
         "video": "vp57dFmh4Ik",
-        "cover": "/pics/sciso-cover.png",
+        "cover": "",
         "link": "https://sciso.vercel.app/",
         "note": "Short Paper"
     },
     {
         "type": "ea",
+        "selected": false,
+        "headline": "Where is your web content served from?",
+        "description": "We uncover geographic clues hidden in HTTP headers to uncloak and locate CDN edge servers.",
         "title": "Locating CDN Edge Servers with HTTP Responses",
-        "award": "Gold Medal in ACM Student Research Competition (1/62)",
+        "award": "🏆 Gold Medal in ACM SRC",
         "authors": [
             {
                 "name": "R. Huang",
@@ -126,7 +211,7 @@
         },
         "paper": "https://dl.acm.org/doi/abs/10.1145/3546037.3546051",
         "video": "KJSj_DCQ1bI",
-        "cover": "/pics/sigcomm-cover.png",
-        "note": "Demo Paper"
+        "note": "Demo Paper",
+        "compactCover": "/pics/sigcomm_cover.png"
     }
 ]

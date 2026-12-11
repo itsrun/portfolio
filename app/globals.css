@@ -1,37 +1,80 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth !important;
-  font-size: 16px;
-  background-color: #fafafa;
+@theme {
+  --color-heading-accent: #0000ff;
+
+  /* below 3xs  Name on top, then the portrait on the left beside the bio;
+                the contact links take their own row below, on one line.
+                Publication covers sit above the headlines.
+     3xs  360   The contact links move under the bio, one per line.
+     2xs  480   The portrait moves to the right, bio copy grows to 14px,
+                and publication covers are hidden until xs.
+     xs   640   Publication covers appear behind the text, and the bio
+                copy grows to 16px until sm.
+     sm   856   Bio and publications sit side by side, and publications
+                become cards in one column. Scaled to the window until md.
+     md   972   The sm layout at full size: a 300px bio column, a 32px gap,
+                a 576px publication column and 64px of side margins.
+     lg  1200   The cards are packed into rows of one large and two small
+                ones. Scaled to the window until xl.
+     xl  1345   The lg layout at full size.
+     2xl 1640   Wider gaps and margins.
+
+     Scaling is CSS zoom on <main> (page.tsx), driven by pageZoomScript in
+     layout.tsx, whose 972 and 1345 must match md and xl here. Both ranges
+     start at the same scale: 856 / 972 = 0.88 and 1200 / 1345 = 0.89. */
+  --breakpoint-3xs: 22.5rem;
+  --breakpoint-2xs: 30rem;
+  --breakpoint-xs: 40rem;
+  --breakpoint-sm: 53.5rem;
+  --breakpoint-md: 60.75rem;
+  --breakpoint-lg: 75rem;
+  --breakpoint-xl: 84.0625rem;
+  --breakpoint-2xl: 102.5rem;
 }
 
-@media (min-width: 1024px) {
-  html {
-    font-size: 17px;
+@utility publication-glass {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: -1;
+    width: min(100%, 34.5rem);
+    pointer-events: none;
+    background: rgb(255 255 255 / 86%);
+    backdrop-filter: blur(8px);
+    mask-image:
+      linear-gradient(to right, black 74%, #000e 83%, #0008 93%, transparent),
+      linear-gradient(to bottom, transparent, black 20%, black 81%, transparent);
+    mask-composite: intersect;
   }
 }
 
-@media (min-width: 1280px) {
-  html {
-    font-size: 17.6px;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-portrait:hover .profile-ink {
+    animation: profile-line-boil 420ms steps(1, end) infinite;
   }
 }
 
-/* * {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='12' fill='orange' fill-opacity='0.8'/></svg>")
-      12 12,
-    default;
-}
-
-a:hover {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='12' fill='green' fill-opacity='0.8'/></svg>")
-      12 12,
-    pointer;
-} */
-
-@media (min-width: 1536px) {
-  html {
-    font-size: 18px;
+@keyframes profile-line-boil {
+  0%,
+  100% {
+    filter: none;
+    --hair-ink: 0;
+    --jaw-ink: 0;
+    --shoulder-ink: 0;
+  }
+  33% {
+    filter: url("#profile-ink-1");
+    --hair-ink: 1;
+    --jaw-ink: 0.2;
+    --shoulder-ink: 0.5;
+  }
+  67% {
+    filter: url("#profile-ink-2");
+    --hair-ink: 0.2;
+    --jaw-ink: 0.9;
+    --shoulder-ink: 0.25;
   }
 }

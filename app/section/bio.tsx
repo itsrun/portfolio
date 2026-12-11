@@ -1,75 +1,111 @@
-import MLink from "../ui/mlink";
-import Section from "../ui/section";
+import ExternalLink from "../ui/external-link";
 import Contact from "./contact";
 
 export default function Bio() {
   return (
-    <Section id="bio">
-      <h1 className="text-5xl font-semibold mt-2 tracking-tighter">
-        <span className="inline-block underline decoration-2 underline-offset-6 decoration-dotted">
-          Run
-        </span>{" "}
-        Huang
-      </h1>{" "}
-      <h2 className="text-2xl font-light mt-0.5">&quot;ruen&quot; (/ru:n/)</h2>
-      <div className="flex flex-col mt-6 break-words hyphens-auto cursor-default text-neutral-800">
-        <div>
-          I am a Ph.D. candidate in Computer Science at the University of
-          Southern California, supported by an Annenberg Fellowship. I am
-          fortunate to be advised by{" "}
-          <MLink href="https://aceatusc.github.io" preview>
-            Prof. Souti Chattopadhyay
-          </MLink>
-          . Previously, I received my B.S. in Computer Science from Fudan
-          University.
-        </div>
-        <div className="mt-4 mb-5.5">
-          My research focuses on Human-AI Interaction. I design intelligent
-          interfaces that help knowledge workers (e.g., researchers, developers)
-          make sense of and make use of complex information.
-        </div>
-        <Contact />
-        {/* <div>
-          I'm interested in designing <b>intelligent interfaces</b> that make
-          dense and complex information more accessible and digestible to users.
-          My recent work has explored how peer discussions on social media can
-          enrich academic paper reading (
-          {
-            <MLink href="https://aceatusc.github.io/surf" preview>
-              UIST '25
-            </MLink>
-          }
-          ) and how academic knowledge spreads across the software developer
-          community (
-          <MLink href="https://sciso.vercel.app/" preview>
-            WWW '24
-          </MLink>
-          ). I'm always happy to chat about research or ideas, so feel free to{" "}
-          <MLink href="mailto:itsrunhuang@outlook.com">reach out</MLink> :)
-        </div>
-        <div>
-          I'm experienced in full-stack development, having contributed to both
-          frontend and backend projects during internships at{" "}
-          <MLink href="https://en.wikipedia.org/wiki/siemens" preview>
-            Siemens NX
-          </MLink>{" "}
-          and{" "}
-          <MLink href="https://en.wikipedia.org/wiki/Tencent" preview>
-            Tencent
-          </MLink>
-          .
-        </div> */}
-
-        {/* <iframe
-          data-testid="embed-iframe"
-          src="https://open.spotify.com/embed/album/6dVCpQ7oGJD1oYs2fv1t5M?utm_source=generator&theme=0"
-          width="100%"
-          height="80"
-          allowFullScreen
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-        ></iframe> */}
+    <section
+      id="bio"
+      aria-labelledby="profile-name"
+      className="
+        max-2xs:grid max-2xs:grid-cols-[min(36%,9.5rem)_minmax(0,1fr)] 3xs:max-2xs:grid-rows-[auto_1fr_auto_auto_1fr] max-3xs:grid-rows-[auto_1fr_auto_1fr_auto]
+        max-2xs:items-start max-2xs:gap-x-4 max-2xs:gap-y-(--bio-gap)
+        2xs:max-sm:grid 2xs:max-sm:grid-cols-[minmax(0,1fr)_min(32%,13rem)]
+        2xs:max-sm:grid-rows-[1fr_auto_auto_auto_1fr] 2xs:max-sm:items-start
+        2xs:max-sm:gap-x-[clamp(1rem,4vw,2rem)]
+        max-sm:[--bio-gap:clamp(0.75rem,4vw,2rem)]
+      "
+    >
+      <header className="max-sm:@container max-2xs:col-span-2 2xs:max-sm:row-start-2 2xs:max-sm:mb-(--bio-gap)">
+        <h1
+          id="profile-name"
+          className="mt-0.25 text-6xl leading-none font-bold tracking-tighter text-neutral-900 max-sm:text-[min(3.75rem,20.3cqi)]"
+        >
+          <span className="underline decoration-dotted decoration-3 underline-offset-5 text-heading-accent">
+            Run
+          </span>{" "}
+          Huang
+        </h1>
+        <p className="mt-1 text-sm font-light sm:-mt-0.5 sm:text-lg">
+          &quot;ruen&quot; (/ru:n/)
+        </p>
+      </header>
+      <div
+        className="
+          w-full max-2xs:col-start-1 max-2xs:row-start-2 3xs:max-2xs:row-span-4 max-3xs:row-span-3 sm:mt-5 sm:w-72
+          2xs:max-sm:col-start-2 2xs:max-sm:row-span-full
+        "
+      >
+        <svg
+          viewBox="0 0 506 900"
+          role="img"
+          aria-label="Run Huang hiking beside a mountain lake"
+          className="profile-portrait block h-auto w-full"
+        >
+          <defs>
+            {[1, 2].map((seed) => (
+              <filter
+                key={seed}
+                id={`profile-ink-${seed}`}
+                filterUnits="userSpaceOnUse"
+                x="-8"
+                y="180"
+                width="365"
+                height="734"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.026"
+                  numOctaves="2"
+                  seed={seed}
+                  result="noise"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="11"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            ))}
+            <clipPath id="profile-color">
+              <use href="/pics/glacier-outline.svg#silhouette" />
+            </clipPath>
+            <image
+              id="profile-photo"
+              href="/pics/glacier.jpeg"
+              width="506"
+              height="900"
+            />
+          </defs>
+          <use href="#profile-photo" className="grayscale" />
+          <use href="#profile-photo" clipPath="url(#profile-color)" />
+          <use
+            className="profile-ink"
+            href="/pics/glacier-outline.svg#ink"
+            fill="none"
+          />
+        </svg>
       </div>
-    </Section>
+      <p
+        className="
+          text-sm leading-tight text-pretty hyphens-auto tracking-[-0.02rem] text-neutral-800
+          max-2xs:text-[13px] xs:max-sm:text-[14.4px]
+          max-md:font-[350] max-md:text-neutral-700
+          max-sm:max-w-[420px] max-2xs:col-start-2 max-2xs:row-start-3 2xs:max-sm:row-start-3 2xs:max-sm:mb-(--bio-gap)
+          sm:mt-4 sm:w-72 sm:leading-5 sm:tracking-[-0.015rem]
+        "
+      >
+        I am a Ph.D. candidate in Computer Science at the University of Southern
+        California, supported by an Annenberg Fellowship. I am fortunate to be
+        advised by{" "}
+        <ExternalLink href="https://aceatusc.github.io">
+          Prof. Souti Chattopadhyay
+        </ExternalLink>
+        . Previously, I earned my B.S. in Computer Science from Fudan
+        University.
+      </p>
+      <Contact />
+    </section>
   );
 }
