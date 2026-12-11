@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-heading-accent: #0000ff;
+  --color-accent: #0000ff;
+  /* Body text, strong rules and focus rings. */
+  --color-ink: #161616;
+  /* Publication headlines and titles. */
+  --color-headline: #3a3a3a;
 
   /* below 3xs  Name on top, then the portrait on the left beside the bio;
                 the contact links take their own row below, on one line.
@@ -21,8 +25,10 @@
      2xl 1640   Wider gaps and margins.
 
      Scaling is CSS zoom on <main> (page.tsx), driven by pageZoomScript in
-     layout.tsx, whose 972 and 1345 must match md and xl here. Both ranges
-     start at the same scale: 856 / 972 = 0.88 and 1200 / 1345 = 0.89. */
+     layout.tsx, whose MD, LG and XL must match md, lg and xl here. Both ranges
+     start at the same scale: 856 / 972 = 0.88 and 1200 / 1345 = 0.89. Where
+     the scrollbar takes up room, the scale is a little smaller and reaches 1
+     a little past md and xl. */
   --breakpoint-3xs: 22.5rem;
   --breakpoint-2xs: 30rem;
   --breakpoint-xs: 40rem;
@@ -33,6 +39,32 @@
   --breakpoint-2xl: 102.5rem;
 }
 
+@layer base {
+  ::selection {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  /* Links are underlined on hover; a link that is always underlined adds
+     the underline class. */
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-line: underline;
+  }
+
+  a:focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 5px;
+  }
+}
+
+/* Frosted glass behind a list entry's text, between the text and the cover
+   that sits behind it from xs to sm. It fades out to the right and at the
+   top and bottom. */
 @utility publication-glass {
   &::before {
     content: "";
@@ -43,6 +75,8 @@
     width: min(100%, 34.5rem);
     pointer-events: none;
     background: rgb(255 255 255 / 86%);
+    /* Safari before 18 needs the prefix. */
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     mask-image:
       linear-gradient(to right, black 74%, #000e 83%, #0008 93%, transparent),
@@ -51,6 +85,8 @@
   }
 }
 
+/* Hovering the portrait makes its outline wobble: three frames, each with
+   its own displacement filter and ink widths (see section/portrait.tsx). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .profile-portrait:hover .profile-ink {
     animation: profile-line-boil 420ms steps(1, end) infinite;

@@ -10,16 +10,9 @@
   },
   "dependencies": {
     "next": "^15.5.7",
-    "packery": "^3.0.0",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
-  "browserslist": [
-    "defaults",
-    "not IE 11",
-    "not IE_Mob 11",
-    "maintained node versions"
-  ],
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",

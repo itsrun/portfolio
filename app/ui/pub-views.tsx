@@ -1,36 +1,39 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import PackedGrid from "./packed-grid";
 
 const VIEWS = [
   { label: "Featured", showAll: false },
   { label: "All", showAll: true },
 ];
 
-// Switches between the featured cards and the full list, with a
+// Switches between the featured papers and the full list, with a
 // "Featured / All" switch above them.
 export default function PubViews({
-  featured,
-  featuredList,
+  cards,
+  list,
   all,
 }: {
-  // Cards for the featured view, laid out by Packery.
-  featured: ReactNode;
+  // The featured papers as cards, shown from sm.
+  cards: ReactNode;
   // The same papers as list entries, which replace the cards below sm.
-  featuredList: ReactNode;
-  // The full list, one paper per row.
+  list: ReactNode;
+  // Every paper, one per row.
   all: ReactNode;
 }) {
   const [showAll, setShowAll] = useState(false);
 
   return (
     // Where the switch sits (breakpoints in globals.css):
-    // - Below sm the switch sits above the divider, aligned to the left.
+    // - Below sm it sits above a divider, aligned to the left.
     // - From sm it is in the flow, right aligned above the first card.
     // - From lg it floats over the top-right corner of the first cover,
     //   which is blank, and takes no space of its own.
     <div className="relative">
+      {/* Not shown, but names the section and keeps the headings in order. */}
+      <h2 id="publications-title" className="sr-only">
+        Publications
+      </h2>
       <div
         role="group"
         aria-label="Publications to show"
@@ -55,10 +58,10 @@ export default function PubViews({
                 aria-pressed={active}
                 aria-controls="pub-views"
                 onClick={() => setShowAll(view.showAll)}
-                className={`border-0 bg-transparent p-0 max-sm:min-h-7 max-sm:min-w-6 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`max-sm:min-h-7 max-sm:min-w-6 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   active
-                    ? "cursor-default text-neutral-900"
-                    : "cursor-pointer text-neutral-400 max-sm:text-neutral-500 hover:text-heading-accent focus-visible:text-heading-accent"
+                    ? "cursor-default text-ink"
+                    : "cursor-pointer text-neutral-500 hover:text-accent focus-visible:text-accent sm:text-neutral-400"
                 }`}
               >
                 {view.label}
@@ -73,10 +76,8 @@ export default function PubViews({
           all
         ) : (
           <>
-            <div className="max-sm:hidden">
-              <PackedGrid>{featured}</PackedGrid>
-            </div>
-            <div className="sm:hidden">{featuredList}</div>
+            <div className="max-sm:hidden">{cards}</div>
+            <div className="sm:hidden">{list}</div>
           </>
         )}
       </div>
