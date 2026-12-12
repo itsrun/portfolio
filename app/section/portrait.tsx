@@ -48,6 +48,9 @@ export default function Portrait() {
       className="profile-portrait block h-auto w-full"
     >
       <defs>
+        <pattern id="profile-benday" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+          <circle cx="4" cy="4" r="2.8" fill="currentColor" className="text-accent" />
+        </pattern>
         {[1, 2].map((seed) => (
           <filter
             key={seed}
@@ -88,6 +91,8 @@ export default function Portrait() {
         height="900"
         filter="url(#profile-gray)"
       />
+      {/* Offset dots peek out from behind the ink like a second print pass. */}
+      <path d={SILHOUETTE} transform="translate(17 7)" fill="url(#profile-benday)" />
       <image
         href="/pics/glacier.jpeg"
         width="506"
@@ -96,23 +101,26 @@ export default function Portrait() {
       />
 
       <g className="profile-ink text-accent" fill="none" stroke="currentColor">
-        <path d={SILHOUETTE} strokeWidth="3.4" strokeLinejoin="round" />
+        <path d={SILHOUETTE} strokeWidth="2" strokeLinejoin="round" />
         <g fill="currentColor" strokeLinejoin="round">
           {TAPERS.map(({ ink, d }) => (
             <path key={d} d={d} style={{ strokeWidth: `var(${ink}, 0)` }} />
           ))}
         </g>
-        {/* Three short marks above the hair. */}
+        {/* A crooked lightning bolt and two brush flicks above the hair. */}
         <path
           fill="currentColor"
           stroke="none"
-          d="M 106 228 L 84 219 L 81 213 L 90 216 Z
-             M 115 222 Q 106 213 101 198 L 106 196 Z
-             M 126 217 L 128 201 L 133 196 L 132 207 Z"
+          d="M 104 225 L 79 205 L 90 205 L 74 183 L 101 202 L 92 203 Z"
+        />
+        <path
+          fill="currentColor" stroke="none"
+          d="M 116 217 Q 104 201 105 187 L 111 191 Z
+             M 126 215 L 131 195 L 137 190 L 135 201 Z"
         />
         {/* Loose strokes at the hairline, jaw and shoulder. */}
         <path
-          strokeWidth="1.8"
+          strokeWidth="2.8"
           strokeLinecap="round"
           d="M 123 229 Q 149 221 173 226
              M 317 373 L 315 396 M 323 380 L 321 392
