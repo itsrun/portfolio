@@ -45,7 +45,10 @@ export const publications: Publication[] = [
       { name: "A. H.-C. Hwang" },
       { name: "S. Chattopadhyay" },
     ],
-    venue: { abbr: "Preprint", full: "Under Review at CHI '27" },
+    venue: {
+      abbr: "CHI '27",
+      full: "ACM CHI Conference on Human Factors in Computing Systems",
+    },
     paper: "https://arxiv.org/pdf/2612.10431",
     cover: "/pics/qayak_cover.png",
   },

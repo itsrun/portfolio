@@ -9,7 +9,8 @@ import {
   type CardRow,
 } from "../lib/publications";
 import ExternalLink from "./external-link";
-import { Accented, Authors, VENUE_BADGE } from "./publication-text";
+import { Accented, Authors } from "./publication-text";
+import VenueBadge from "./venue-badge";
 import SunkenNumber from "./sunken-number";
 
 // The Featured view from sm up; below it a list replaces the cards (see
@@ -125,9 +126,9 @@ function PublicationCard({
             item.textOnlyWhenPacked && "lg:static",
           )}
         >
-          <span className={VENUE_BADGE}>{item.venue.abbr}</span>
+          <VenueBadge item={item} className="relative" />
           {item.award && (
-            <span className="min-w-0 border border-neutral-700 bg-white px-1.5 py-1 text-black max-lg:hidden">
+            <span className="relative min-w-0 border border-neutral-700 bg-white px-1.5 py-1 text-black max-lg:hidden">
               <Accented text={item.award} />
             </span>
           )}

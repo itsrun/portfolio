@@ -114,3 +114,74 @@
     --shoulder-ink: 0.25;
   }
 }
+
+/* A drop falls straight down onto the badge, then the pool squashes out
+   from the impact point (centre of the 60 × 40 viewBox) while the spray
+   leaves all at once. On leave, the ink fades rather than retracting. */
+.ink-fall {
+  opacity: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .badge-splash {
+    opacity: 0;
+    transition: opacity 150ms ease-out, scale 0s 150ms;
+  }
+
+  .group:is(:hover, :has(:focus-visible)) .badge-splash {
+    opacity: 1;
+    transition: none;
+  }
+
+  .badge-splash :is(.ink-pool, .ink-drop) {
+    transform-origin: 30px 20px;
+  }
+
+  .badge-splash .ink-streak {
+    transform-origin: 42px 12px;
+  }
+
+  .badge-splash .ink-fall {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .group:hover .ink-fall {
+    animation: ink-fall 90ms cubic-bezier(.55, 0, 1, .45);
+  }
+
+  .group:hover .ink-pool {
+    animation: ink-impact 240ms cubic-bezier(.2, .8, .3, 1) 90ms both;
+  }
+
+  .group:hover .ink-drop {
+    animation: ink-spray 260ms cubic-bezier(.15, .85, .3, 1) 90ms both;
+  }
+
+  .group:hover .ink-streak {
+    animation: ink-streak 200ms cubic-bezier(.15, .85, .3, 1) 90ms both;
+  }
+}
+
+@keyframes ink-fall {
+  from { opacity: 1; transform: translateY(-30px) scale(.75, 1.5); }
+  to { opacity: 1; transform: scale(.85, 1.25); }
+}
+
+@keyframes ink-impact {
+  0% { opacity: 0; transform: scale(.2); }
+  1% { opacity: 1; }
+  35% { transform: scale(1.18, .78); }
+  65% { transform: scale(.97, 1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ink-spray {
+  from { transform: scale(0); }
+  to { transform: translateY(.8px) scale(1); }
+}
+
+@keyframes ink-streak {
+  from { transform: scale(0, .4); }
+  to { transform: scale(1); }
+}

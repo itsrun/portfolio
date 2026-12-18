@@ -3,7 +3,8 @@ import type { Publication } from "../data/publications";
 import cx from "../lib/cx";
 import { isFirst, listNumber, listOrder, newestFirst } from "../lib/publications";
 import ExternalLink from "./external-link";
-import { Accented, Authors, VENUE_BADGE } from "./publication-text";
+import { Accented, Authors } from "./publication-text";
+import VenueBadge from "./venue-badge";
 import SunkenNumber from "./sunken-number";
 
 // Papers as list entries, one per row: the Featured view below sm (from sm
@@ -11,10 +12,7 @@ import SunkenNumber from "./sunken-number";
 
 const ENTRY = "group relative border-b border-neutral-200 max-sm:isolate";
 const ENTRY_TEXT = "min-w-0 max-sm:w-fit max-sm:max-w-full";
-const ENTRY_VENUE = cx(
-  VENUE_BADGE,
-  "inline-block text-sm leading-none font-semibold tracking-[-0.016em]",
-);
+const ENTRY_VENUE = "inline-block text-sm leading-none font-semibold tracking-[-0.016em]";
 
 // Where the cover goes depends on the width:
 // - Below 2xs it sits above the text, with the venue badge on its lower edge.
@@ -48,9 +46,10 @@ function EntryCover({
         loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
-      <span className={cx(ENTRY_VENUE, "absolute bottom-1 left-0 2xs:hidden")}>
-        {item.venue.abbr}
-      </span>
+      <VenueBadge
+        item={item}
+        className={cx(ENTRY_VENUE, "absolute bottom-1 left-0 2xs:hidden")}
+      />
     </div>
   );
 }
@@ -112,9 +111,10 @@ function FeaturedEntry({ item }: { item: Publication }) {
           "2xs:max-xs:max-w-[calc(100%_-_1.4*var(--number))]",
         )}
       >
-        <p className={cx(ENTRY_VENUE, item.cover && "max-2xs:hidden")}>
-          {item.venue.abbr}
-        </p>
+        <VenueBadge
+          item={item}
+          className={cx(ENTRY_VENUE, "relative", item.cover && "max-2xs:hidden")}
+        />
         <EntryHeading
           item={item}
           className={cx(
@@ -174,15 +174,14 @@ function ArchiveEntry({ item }: { item: Publication }) {
         </span>
       )}
       <div className={cx(ENTRY_TEXT, "col-start-1 row-start-1 sm:col-start-2")}>
-        <span
+        <VenueBadge
+          item={item}
           className={cx(
             ENTRY_VENUE,
-            "mb-1.5 sm:text-[15px]",
+            "relative mb-1.5 sm:text-[15px]",
             item.cover && "max-2xs:hidden",
           )}
-        >
-          {item.venue.abbr}
-        </span>
+        />
         <EntryHeading
           item={item}
           className="text-[17px] leading-tight font-semibold tracking-[-0.02rem] text-pretty sm:text-balance"

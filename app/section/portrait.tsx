@@ -10,10 +10,23 @@ const SILHOUETTE = `
   Q 237 666 254 726 L 268 755 L 259 807
   Q 282 858 288 908 L -8 908 Z`;
 
+const HALFTONE_OFFSET = "translate(17 7)";
+
 // Blobs that thicken the outline along the hair, jaw and shoulder. Each is
 // stroked as wide as a variable that the hover animation changes
 // (profile-line-boil in globals.css), so the ink swells and thins.
 const TAPERS = [
+  {
+    // Behind the ear, down the nape and into the left shoulder.
+    ink: "--shoulder-ink",
+    d: `M 19 415 C 20 426 25 448 34 475
+        C 30 451 25 429 19 415 Z
+        M 34 475 C 37 487 35 496 43 526
+        C 41 502 41 488 34 475 Z
+        M 43 526 C 44 545 45 558 35 575
+        C 47 558 50 545 43 526 Z
+        M 35 575 Q 21 592 12 637 Q 28 592 35 575 Z`,
+  },
   {
     ink: "--hair-ink",
     d: "M 18 409 Q 5 354 37 301 Q 61 263 115 254 Q 70 271 49 308 Q 18 353 18 409 Z",
@@ -48,6 +61,21 @@ export default function Portrait() {
       className="profile-portrait block h-auto w-full"
     >
       <defs>
+        {/* Fade the line where the offset halftone extends past the portrait. */}
+        <filter id="profile-ink-fade">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+        <mask id="profile-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="506" height="900">
+          <rect width="506" height="900" fill="white" />
+          <path
+            d={SILHOUETTE}
+            transform={HALFTONE_OFFSET}
+            fill="black"
+            stroke="black"
+            strokeWidth="3"
+            filter="url(#profile-ink-fade)"
+          />
+        </mask>
         <pattern id="profile-benday" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
           <circle cx="4" cy="4" r="2.8" fill="currentColor" className="text-accent" />
         </pattern>
@@ -92,7 +120,7 @@ export default function Portrait() {
         filter="url(#profile-gray)"
       />
       {/* Offset dots peek out from behind the ink like a second print pass. */}
-      <path d={SILHOUETTE} transform="translate(17 7)" fill="url(#profile-benday)" />
+      <path d={SILHOUETTE} transform={HALFTONE_OFFSET} fill="url(#profile-benday)" />
       <image
         href="/pics/glacier.jpeg"
         width="506"
@@ -101,7 +129,12 @@ export default function Portrait() {
       />
 
       <g className="profile-ink text-accent" fill="none" stroke="currentColor">
-        <path d={SILHOUETTE} strokeWidth="2" strokeLinejoin="round" />
+        <path
+          d={SILHOUETTE}
+          strokeWidth="2"
+          strokeLinejoin="round"
+          mask="url(#profile-outline-mask)"
+        />
         <g fill="currentColor" strokeLinejoin="round">
           {TAPERS.map(({ ink, d }) => (
             <path key={d} d={d} style={{ strokeWidth: `var(${ink}, 0)` }} />

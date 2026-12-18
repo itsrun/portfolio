@@ -39,7 +39,3 @@ export function Authors({
     </p>
   );
 }
-
-// The dark box holding a venue's short name. Add the text size.
-export const VENUE_BADGE =
-  "shrink-0 bg-neutral-700 px-1.5 py-1.25 whitespace-nowrap text-white";
