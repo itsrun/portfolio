@@ -6,7 +6,6 @@ const links = [
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=v9vsJ64AAAAJ&hl=en",
   },
-  { label: "Curriculum Vitae", href: "/cv.pdf" },
 ];
 
 // The contact links. From sm they are a ruled list as wide as the bio, with
