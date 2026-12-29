@@ -33,7 +33,7 @@ export const publications: Publication[] = [
   {
     id: "qayak",
     feature: "lead",
-    headline: "Transcribing the ==nonverbal==.",
+    headline: "Transcribing ==nonverbal== cues.",
     title:
       "Reading Between the Lines: Enriching Transcripts with Audiovisual Cues for Think-Aloud Analysis",
     description:
